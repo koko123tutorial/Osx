@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Osx</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="imge">
+    <!-- <img src="" alt="img" id="imge"> -->
+    <div class="ui">
+        <input type="text" id="codeval">
+        <button type="button" onclick=sendCode()>Try</button>
+    </div>
+        <script>
+        async function sendCode(){
+            const image = document.getElementById("imge")
+            const cod = document.getElementById("codeval").value
+
+            const res = await fetch("http://localhost:3000/checkosage", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({command: cod})
+            })
+
+            const data = await res.json()
+
+            if(data.success){
+                image.style.backgroundImage = `url(${data.image})`
+            }
+        }
+    </script>
+</body>
+</html>
